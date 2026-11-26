@@ -44,12 +44,12 @@
 
 | 组件 | 已验证版本 |
 | --- | --- |
-| GTNH | 2.9.0-RC-1（Minecraft 1.7.10 / Forge 1614） |
-| AE2 | `rv3-beta-1078-GTNH`、`rv3-beta-1082-GTNH` |
-| NEI | `2.8.145-GTNH`、`2.8.159-GTNH` |
-| NotEnoughEnergistics | `1.7.45` |
+| GTNH | 2.9.0-RC-1、2.9.0（Minecraft 1.7.10 / Forge 1614） |
+| AE2 | `rv3-beta-1078-GTNH`、`rv3-beta-1082-GTNH`、`rv3-beta-1095-GTNH` |
+| NEI | `2.8.145-GTNH`、`2.8.159-GTNH`、`2.8.171-GTNH` |
+| NotEnoughEnergistics | `1.7.45`、`1.7.50` |
 
-游戏内实测基于 GTNH 2.9.0-RC-1 自带的 AE2 1078 与 NEI 145；AE2 1082、NEI 159 只做过钩子兼容检查。其他 AE2 / NEI 分支或版本未必兼容。各版本的改动见 [CHANGELOG](CHANGELOG.md)。
+游戏内实测基于 GTNH 2.9.0-RC-1 与 2.9.0；AE2 `rv3-beta-1082-GTNH`、NEI `2.8.159-GTNH` 以及 GTNH 2.9.1 / 2.9.2（AE2 `rv3-beta-1104-GTNH`、NEI `2.8.176-GTNH`、NEE `1.8.0`）已完成钩子兼容检查，2.9.1 / 2.9.2 尚待游戏内实测。其他 AE2 / NEI 分支或版本未必兼容。各版本的改动见 [CHANGELOG](CHANGELOG.md)。
 
 ## 反馈问题
 
