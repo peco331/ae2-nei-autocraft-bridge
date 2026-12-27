@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+
+      - name: Verify Python scripts, metadata, and version consistency
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, py_compile, re
+
+          root = pathlib.Path(".")
+          py_files = sorted(p for p in root.rglob("*.py") if ".git" not in p.parts and "build" not in p.parts)
+          for p in py_files:
+              py_compile.compile(str(p), doraise=True)
+          print(f"Syntax OK: {len(py_files)} Python files")
+
+          mcmod = json.loads((root / "mcmod.info").read_text(encoding="utf-8"))
+          assert isinstance(mcmod, list) and len(mcmod) == 1
+          ver = mcmod[0]["version"]
+          modid = mcmod[0]["modid"]
+          assert re.fullmatch(r"\d+\.\d+\.\d+", ver), f"Invalid SemVer: {ver}"
+
+          mod_java = (root / "src/ae2nei/core/AE2NEIMod.java").read_text(encoding="utf-8")
+          assert f'modid = "{modid}"' in mod_java, "modid mismatch in AE2NEIMod.java"
+          assert f'version = "{ver}"' in mod_java, "version mismatch in AE2NEIMod.java"
+          assert f'"{ver}".equals(remote.get("{modid}"))' in mod_java, "handshake version mismatch"
+
+          manifest = (root / "manifest.mf").read_text(encoding="utf-8")
+          m = re.search(r"FMLCorePlugin:\s*([A-Za-z0-9_.]+)", manifest)
+          assert m, "Missing FMLCorePlugin in manifest.mf"
+          plugin_path = root / "src" / (m.group(1).replace(".", "/") + ".java")
+          assert plugin_path.is_file(), f"CoreMod class missing: {plugin_path}"
+
+          langs = sorted((root / "resources/assets/ae2neiautocraftbridge/lang").glob("*.lang"))
+          assert langs, "No lang files found"
+          for lang in langs:
+              text = lang.read_text(encoding="utf-8")
+              assert text.strip(), f"Empty lang file: {lang}"
+          print(f"Metadata & version {ver} consistent; {len(langs)} lang files verified")
+          PY
+
+      - name: Run paired installer and rollback regression test
+        run: python3 tests/test_install.py ci-run
