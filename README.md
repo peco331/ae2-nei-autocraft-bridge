@@ -3,7 +3,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/peco331/ae2-nei-autocraft-bridge?label=Release&color=2f81f7)](https://github.com/peco331/ae2-nei-autocraft-bridge/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-在 AE2 合成终端里使用 GTNH NEI 书签合成链，原料直接从 ME 网络提取。`Shift+C` 按书签数量合成，`Shift+Ctrl+C` 只补缺失，成品进入背包。
+在 AE2 合成终端里使用 GTNH NEI 书签合成链，原料直接从 ME 网络提取。`Shift+C` 按书签数量合成，`Shift+Ctrl+C` 只补缺失。
 
 [下载](https://github.com/peco331/ae2-nei-autocraft-bridge/releases/latest) · [更新日志](CHANGELOG.md) · [开发说明](DEVELOPMENT.md) · [English](#english)
 
@@ -17,7 +17,7 @@
 
 | 快捷键 | 效果 |
 | --- | --- |
-| `Shift+C` | 合成物品：按书签数量合成一批，成品进入背包 |
+| `Shift+C` | 合成物品：按书签数量合成一批 |
 | `Shift+Ctrl+C` | 合成缺失物品：先从 ME 取出已有成品，只合成不足的部分 |
 
 例：目标为 4 个涡轮且 ME 中已有 2 个，按 `Shift+Ctrl+C` 会先取出 2 个、再合成 2 个，背包得到 4 个。
@@ -40,7 +40,7 @@
 | NEI | `2.8.145-GTNH`、`2.8.159-GTNH`、`2.8.171-GTNH`、`2.8.176-GTNH` |
 | NotEnoughEnergistics | `1.7.45`、`1.7.50`、`1.8.0` |
 
-游戏内实测覆盖 GTNH 2.9.0-RC-1、2.9.0 与 2.9.2；AE2 `rv3-beta-1082-GTNH`、NEI `2.8.159-GTNH` 与 GTNH 2.9.1 已完成钩子兼容检查。其他 AE2 / NEI 分支或版本未必兼容。各版本改动见 [CHANGELOG.md](CHANGELOG.md)。
+游戏内实测覆盖 GTNH 2.9.0-RC-1、2.9.0 与 2.9.2；AE2 `rv3-beta-1082-GTNH`、NEI `2.8.159-GTNH` 与 GTNH 2.9.1 已完成钩子兼容检查。各版本改动见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 反馈问题
 
