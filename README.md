@@ -3,43 +3,33 @@
 [![Latest Release](https://img.shields.io/github/v/release/peco331/ae2-nei-autocraft-bridge?label=Release&color=2f81f7)](https://github.com/peco331/ae2-nei-autocraft-bridge/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-在 AE2 合成终端里使用 GTNH NEI 的书签合成链，原料直接从 ME 网络提取。在工作台上如何使用 NEI 书签合成链，在 ME 合成终端里便如何使用：`Shift+C` 按书签数量合成，`Shift+Ctrl+C` 只补缺失。中间材料会先完成合成，成品进入背包。
+在 AE2 合成终端里使用 GTNH NEI 书签合成链，原料直接从 ME 网络提取。`Shift+C` 按书签数量合成，`Shift+Ctrl+C` 只补缺失，成品进入背包。
 
 [下载](https://github.com/peco331/ae2-nei-autocraft-bridge/releases/latest) · [更新日志](CHANGELOG.md) · [开发说明](DEVELOPMENT.md) · [English](#english)
 
 ## 安装
 
-1. 从 [Releases](https://github.com/peco331/ae2-nei-autocraft-bridge/releases/latest) 下载最新的 `ae2-nei-autocraft-bridge-<版本>.jar`。
-2. 退出游戏与服务端，将 JAR 放入 `mods/` 目录并移除旧版本。
-   - **单人**：放入客户端 `mods/`。
-   - **多人**：客户端与服务端均需安装，且**版本必须一致**，否则无法进服。
-3. 无需替换 AE2、NEI 或 NEE 的 JAR。
+从 [Releases](https://github.com/peco331/ae2-nei-autocraft-bridge/releases/latest) 下载 `ae2-nei-autocraft-bridge-<版本>.jar` 放入 `mods/` 目录。单人仅放客户端；多人需客户端与服务端安装相同版本。
 
 ## 使用
 
-1. 在 NEI 配方界面点击心形，收藏目标物品及中间材料的**工作台配方**。
-2. 在目标配方的心形上按 `Shift+A` 将整条合成链加入书签；按住 `Ctrl` 滚动滚轮调整目标数量。
-3. 打开 **ME 合成终端**，将鼠标指向书签组左侧的括号：
+在 NEI 中开启「自动合成」并建立工作台配方书签链后，打开 **ME 合成终端**，将鼠标指向书签组左侧括号：
 
 | 快捷键 | 效果 |
 | --- | --- |
 | `Shift+C` | 合成物品：按书签数量合成一批，成品进入背包 |
-| `Shift+Ctrl+C` | 合成缺失物品：先从 ME 取出已有成品到背包，只合成不足的部分 |
+| `Shift+Ctrl+C` | 合成缺失物品：先从 ME 取出已有成品，只合成不足的部分 |
 
 例：目标为 4 个涡轮且 ME 中已有 2 个，按 `Shift+Ctrl+C` 会先取出 2 个、再合成 2 个，背包得到 4 个。
 
 - 指向组内某个产物而非括号时，只执行通向该产物的步骤。
-- 需在 NEI 设置中开启「自动合成」；合成期间保持终端开启。
-- 多余的中间材料与合成格余料会尽量存回 ME，ME 拒收时留在背包。
-- 快捷键以 NEI 实际键位设置为准。
+- 多余的中间材料与合成格余料会尽量存回 ME，存不下时留在背包。
 
 ## 注意
 
-- **只执行工作台（2×2 / 3×3）配方。** 机器配方可以收藏，但对应材料需先由机器制成；合成链停在机器配方时，聊天栏会提示缺失材料。
-- 不调用 AE2 合成 CPU 或样板。
-- ME 网络需通电，玩家需具备提取权限（存回余料需注入权限）；背包需留空位接收成品。
-- 断电、关闭终端或背包已满时会中途停止，已完成的步骤不会回滚。
-- 超大 ME 网络与无线终端，以及含耐久工具或矿辞替代较多的配方链尚未充分测试，遇到问题欢迎反馈。
+- **只执行 2×2 / 3×3 工作台配方**，不调用 AE2 合成 CPU 或样板；合成链遇到机器配方时会在聊天栏提示缺失材料。
+- 合成中断（如关闭终端或背包已满）后，已完成的步骤不会回滚。
+- 超大 ME 网络与无线终端，以及含耐久工具或矿辞替代较多的配方链尚未充分测试。
 
 ## 兼容性
 
@@ -71,7 +61,7 @@
 
 Use GTNH NEI autocrafting chains (`Shift+C` Craft Items / `Shift+Ctrl+C` Craft Missing Items) in AE2 Crafting Terminals, pulling ingredients directly from the ME network.
 
-- **Install**: Download `ae2-nei-autocraft-bridge-<version>.jar` from [Releases](https://github.com/peco331/ae2-nei-autocraft-bridge/releases/latest). Multiplayer requires the exact same version on both client and server.
+- **Install**: Download `ae2-nei-autocraft-bridge-<version>.jar` from [Releases](https://github.com/peco331/ae2-nei-autocraft-bridge/releases/latest) into `mods/`. Multiplayer requires the exact same version on both client and server.
 - **Scope**: Workbench (2×2 / 3×3) recipes only; does not use AE2 Crafting CPUs or patterns.
 - **Compatibility**: Verified in-game on GTNH `2.9.0-RC-1`, `2.9.0` and `2.9.2` (Minecraft 1.7.10 / Forge 1614); hook-checked on GTNH `2.9.1`.
 - **License**: [MIT](LICENSE).
